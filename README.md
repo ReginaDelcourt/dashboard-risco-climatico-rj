@@ -17,7 +17,7 @@ O sistema cruza dados meteorológicos em tempo real e previsão de curto prazo (
   * Comparativo de acumulado de chuva (**últimas 72h vs. previsão próximas 72h**) por município.
   * Matriz de dispersão correlacionando **chuva acumulada (24h) × sinistros (12m) × população exposta**.
   * Série temporal horária (48h) de **precipitação (mm) e probabilidade de chuva (%)**.
-* **Ingestão de Dados Reais e Exportação:**
+* **Ingestão de Dados Reais e Exportação: (a desenvolver)**
   * Upload direto pela barra lateral de arquivos `.csv` (compatível com bases do *Atlas Digital de Desastres — Cemaden* e *Cartografia de Suscetibilidade — CPRM*), com download de modelo padrão.
   * Exportação da matriz de risco filtrada em `.csv` (UTF-8).
 
