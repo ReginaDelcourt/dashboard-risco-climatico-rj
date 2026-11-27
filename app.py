@@ -252,14 +252,144 @@ df_all = pd.DataFrame(dados_brutos)
 
 # Cabeçalho Visual
 st.markdown(
-    f"""
-    <div class="hero-banner">
-        <div class="hero-badge">● {status_api}</div>
-        <h1 class="hero-title">Monitoramento de Riscos Climáticos e Chuvas — Estado do RJ</h1>
-        <p class="hero-subtitle">
-            Inteligência preventiva cruzando suscetibilidade a deslizamentos, alagamentos e histórico de sinistros com dados meteorológicos em tempo real.
-        </p>
-    </div>
+    """
+    <style>
+        @import url('https://googleapis.com');
+
+        :root {
+            color-scheme: light !important;
+        }
+
+        html, body, [class*="css"], .stApp {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+        }
+
+        .block-container {
+            padding-top: 1.4rem;
+            padding-bottom: 2.5rem;
+            max-width: 1440px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1d4ed8 100%) !important;
+            padding: 22px 26px;
+            border-radius: 16px;
+            color: #ffffff !important;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.22) !important;
+            color: #e0f2fe !important;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .hero-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #ffffff !important;
+            letter-spacing: -0.02em;
+            margin: 0;
+            line-height: 1.25;
+        }
+        .hero-subtitle {
+            font-size: 0.88rem;
+            color: #e2e8f0 !important;
+            margin-top: 6px;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #0f172a !important;
+            margin: 0 0 4px 0;
+        }
+        .section-subtitle {
+            font-size: 0.8rem;
+            color: #475569 !important;
+            margin: 0 0 12px 0;
+        }
+        .sidebar-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a !important;
+            margin: 0 0 12px 0;
+        }
+
+        /* Cards de KPI com alto contraste no celular */
+        div[data-testid="stMetric"] {
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+        div[data-testid="stMetricLabel"], div[data-testid="stMetricLabel"] p {
+            font-size: 0.76rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #475569 !important;
+        }
+        div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] div {
+            font-size: 1.75rem !important;
+            font-weight: 800 !important;
+            color: #0f172a !important;
+        }
+        div[data-testid="stMetricDelta"], div[data-testid="stMetricDelta"] div {
+            color: #334155 !important;
+            font-weight: 500 !important;
+        }
+
+        /* Containers brancos */
+        div[data-testid="stVerticalBlockBorderWrapper"] {
+            background-color: #ffffff !important;
+            border-radius: 14px !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            padding: 8px;
+        }
+
+        /* Sidebar e inputs legíveis no mobile */
+        section[data-testid="stSidebar"] {
+            background-color: #ffffff !important;
+            border-right: 1px solid #e2e8f0;
+        }
+        section[data-testid="stSidebar"] label,
+        section[data-testid="stSidebar"] p,
+        section[data-testid="stSidebar"] span {
+            color: #0f172a !important;
+        }
+
+        .stButton > button {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-radius: 10px;
+            font-weight: 600;
+            border: 1px solid #cbd5e1 !important;
+        }
+
+        @media (max-width: 768px) {
+            .hero-banner { padding: 18px 20px; }
+            .hero-title { font-size: 1.25rem; }
+            .hero-subtitle { font-size: 0.82rem; }
+            div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] div {
+                font-size: 1.45rem !important;
+            }
+        }
+
+        #MainMenu { visibility: hidden; }
+        footer { visibility: hidden; }
+    </style>
     """,
     unsafe_allow_html=True,
 )
