@@ -1,4 +1,5 @@
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import pandas as pd
 import requests
 import streamlit as st
@@ -7,6 +8,8 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from data_rj import MUNICIPIOS_RJ, calcular_nivel_alerta, gerar_fallback_municipio
+
+FUSO_RJ = ZoneInfo("America/Sao_Paulo")
 
 st.set_page_config(
     page_title="Sala de Situação Climática — Estado do RJ",
@@ -146,8 +149,11 @@ st.markdown(
 )
 
 
-@st.cache_data(ttl=180, show_spinner=False)
+@st.cache_data(ttl=600, show_spinner=False)
 def obter_dados_meteorologicos():
+    agora_rj = datetime.now(FUSO_RJ)
+    hora_agora_str = agora_rj.strftime("%Y-%m-%dT%H:00")
+
     lats = ",".join(str(m["lat"]) for m in MUNICIPIOS_RJ)
     lons = ",".join(str(m["lon"]) for m in MUNICIPIOS_RJ)
     url = (
@@ -159,15 +165,18 @@ def obter_dados_meteorologicos():
         f"&timezone=America/Sao_Paulo&past_days=3&forecast_days=3"
     )
 
+    headers = {
+        "User-Agent": "DashboardRiscoClimaticoRJ/1.0 (https://streamlit.app)",
+        "Accept": "application/json",
+    }
+
     try:
-        resp = requests.get(url, timeout=12)
+        resp = requests.get(url, headers=headers, timeout=15)
         resp.raise_for_status()
         payload = resp.json()
         resultados = payload if isinstance(payload, list) else [payload]
 
-        hora_agora_str = datetime.now().strftime("%Y-%m-%dT%H:00")
         registros = []
-
         for m, item in zip(MUNICIPIOS_RJ, resultados):
             chuva_atual = float(item.get("current", {}).get("precipitation", 0.0) or 0.0)
 
@@ -179,11 +188,10 @@ def obter_dados_meteorologicos():
             hourly_precip = item.get("hourly", {}).get("precipitation", []) or []
             hourly_prob = item.get("hourly", {}).get("precipitation_probability", []) or []
 
-            # Localiza o índice exato da hora atual na série da Open-Meteo
             if hora_agora_str in hourly_time:
                 idx_atual = hourly_time.index(hora_agora_str)
             else:
-                idx_atual = min(72 + datetime.now().hour, max(0, len(hourly_precip) - 1))
+                idx_atual = min(72 + agora_rj.hour, max(0, len(hourly_precip) - 1))
 
             acum_24h = round(sum(float(v or 0.0) for v in hourly_precip[max(0, idx_atual - 24) : idx_atual + 1]), 1)
             prev_24h = round(sum(float(v or 0.0) for v in hourly_precip[idx_atual + 1 : idx_atual + 25]), 1)
@@ -230,14 +238,14 @@ def obter_dados_meteorologicos():
             for m in MUNICIPIOS_RJ[len(registros) :]:
                 registros.append(gerar_fallback_municipio(m))
 
-        status_msg = f"Open-Meteo Ao Vivo • Atualizado agora ({datetime.now().strftime('%d/%m %H:%M')})"
+        status_msg = f"Open-Meteo Ao Vivo • Atualizado às {agora_rj.strftime('%d/%m %H:%M')} (Horário de Brasília)"
         return registros, status_msg, True
 
-    except Exception:
+    except Exception as erro:
         registros = [gerar_fallback_municipio(m) for m in MUNICIPIOS_RJ]
-        status_msg = f"Base Estadual RJ (Modo Offline) • {datetime.now().strftime('%d/%m %H:%M')}"
+        motivo = getattr(getattr(erro, "response", None), "status_code", "Conexão")
+        status_msg = f"Base Estadual RJ ( Contingência API: {motivo} ) • {agora_rj.strftime('%d/%m %H:%M')}"
         return registros, status_msg, False
-
 
 dados_brutos, status_api, online = obter_dados_meteorologicos()
 df_all = pd.DataFrame(dados_brutos)
