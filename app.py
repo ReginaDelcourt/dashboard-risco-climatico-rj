@@ -146,7 +146,7 @@ st.markdown(
 )
 
 
-@st.cache_data(ttl=1800, show_spinner=False)
+@st.cache_data(ttl=180, show_spinner=False)
 def obter_dados_meteorologicos():
     lats = ",".join(str(m["lat"]) for m in MUNICIPIOS_RJ)
     lons = ",".join(str(m["lon"]) for m in MUNICIPIOS_RJ)
@@ -165,7 +165,9 @@ def obter_dados_meteorologicos():
         payload = resp.json()
         resultados = payload if isinstance(payload, list) else [payload]
 
+        hora_agora_str = datetime.now().strftime("%Y-%m-%dT%H:00")
         registros = []
+
         for m, item in zip(MUNICIPIOS_RJ, resultados):
             chuva_atual = float(item.get("current", {}).get("precipitation", 0.0) or 0.0)
 
@@ -177,9 +179,14 @@ def obter_dados_meteorologicos():
             hourly_precip = item.get("hourly", {}).get("precipitation", []) or []
             hourly_prob = item.get("hourly", {}).get("precipitation_probability", []) or []
 
-            idx_atual = min(72, max(0, len(hourly_precip) - 1))
-            acum_24h = round(sum(float(v or 0.0) for v in hourly_precip[max(0, idx_atual - 24) : idx_atual]), 1)
-            prev_24h = round(sum(float(v or 0.0) for v in hourly_precip[idx_atual : idx_atual + 24]), 1)
+            # Localiza o índice exato da hora atual na série da Open-Meteo
+            if hora_agora_str in hourly_time:
+                idx_atual = hourly_time.index(hora_agora_str)
+            else:
+                idx_atual = min(72 + datetime.now().hour, max(0, len(hourly_precip) - 1))
+
+            acum_24h = round(sum(float(v or 0.0) for v in hourly_precip[max(0, idx_atual - 24) : idx_atual + 1]), 1)
+            prev_24h = round(sum(float(v or 0.0) for v in hourly_precip[idx_atual + 1 : idx_atual + 25]), 1)
 
             ini = max(0, idx_atual - 24)
             fim = min(len(hourly_time), idx_atual + 24)
@@ -223,12 +230,12 @@ def obter_dados_meteorologicos():
             for m in MUNICIPIOS_RJ[len(registros) :]:
                 registros.append(gerar_fallback_municipio(m))
 
-        status_msg = f"Open-Meteo Ao Vivo • Sincronizado às {datetime.now().strftime('%H:%M')}"
+        status_msg = f"Open-Meteo Ao Vivo • Atualizado agora ({datetime.now().strftime('%d/%m %H:%M')})"
         return registros, status_msg, True
 
     except Exception:
         registros = [gerar_fallback_municipio(m) for m in MUNICIPIOS_RJ]
-        status_msg = f"Base Estadual RJ (Modo Offline) • {datetime.now().strftime('%H:%M')}"
+        status_msg = f"Base Estadual RJ (Modo Offline) • {datetime.now().strftime('%d/%m %H:%M')}"
         return registros, status_msg, False
 
 
