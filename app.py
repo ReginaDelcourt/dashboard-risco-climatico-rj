@@ -18,135 +18,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-st.markdown(
-    """
-    <style>
-        @import url('https://googleapis.com');
-
-        html, body, [class*="css"] {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
-        .stApp {
-            background-color: #f8fafc;
-        }
-
-        .block-container {
-            padding-top: 1.5rem;
-            padding-bottom: 2.5rem;
-            max-width: 1440px;
-        }
-
-        .hero-banner {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1d4ed8 100%);
-            padding: 24px 30px;
-            border-radius: 16px;
-            color: #ffffff;
-            margin-bottom: 22px;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .hero-badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.18);
-            color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
-        .hero-title {
-            font-size: 1.65rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            margin: 0;
-            line-height: 1.2;
-        }
-        .hero-subtitle {
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            margin-top: 6px;
-            margin-bottom: 0;
-        }
-
-        .section-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0 0 4px 0;
-            letter-spacing: -0.01em;
-        }
-        .section-subtitle {
-            font-size: 0.8rem;
-            color: #64748b;
-            margin: 0 0 12px 0;
-        }
-        .sidebar-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0 0 12px 0;
-        }
-
-        div[data-testid="stMetric"] {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 18px 20px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        div[data-testid="stMetric"]:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
-        }
-        div[data-testid="stMetricLabel"] {
-            font-size: 0.78rem !important;
-            font-weight: 700 !important;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #64748b !important;
-        }
-        div[data-testid="stMetricValue"] {
-            font-size: 1.85rem !important;
-            font-weight: 800 !important;
-            color: #0f172a !important;
-        }
-
-        div[data-testid="stVerticalBlockBorderWrapper"] {
-            background-color: #ffffff;
-            border-radius: 14px !important;
-            border: 1px solid #e2e8f0 !important;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-            padding: 8px;
-        }
-
-        section[data-testid="stSidebar"] {
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
-        }
-
-        .stButton > button {
-            border-radius: 10px;
-            font-weight: 600;
-            border: 1px solid #cbd5e1;
-            transition: all 0.15s ease;
-        }
-        .stButton > button:hover {
-            border-color: #2563eb;
-            color: #2563eb;
-        }
-
-        #MainMenu { visibility: hidden; }
-        footer { visibility: hidden; }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -390,6 +261,18 @@ st.markdown(
         #MainMenu { visibility: hidden; }
         footer { visibility: hidden; }
     </style>
+    """,
+    unsafe_allow_html=True,
+)
+st.markdown(
+    f"""
+    <div class="hero-banner">
+        <div class="hero-badge">● {status_api}</div>
+        <h1 class="hero-title">🌧️ Monitoramento de Riscos Climáticos e Chuvas — Estado do RJ</h1>
+        <p class="hero-subtitle">
+            Inteligência preventiva cruzando suscetibilidade a deslizamentos, alagamentos e histórico de sinistros com dados meteorológicos em tempo real.
+        </p>
+    </div>
     """,
     unsafe_allow_html=True,
 )
